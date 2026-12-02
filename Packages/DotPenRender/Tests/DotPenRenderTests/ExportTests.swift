@@ -32,30 +32,33 @@ import Testing
     #expect(out.contains("url(data:font/woff2;base64,d09GMg==)"))
 }
 
-@MainActor
-@Test func writesSelfContainedHTMLFile() async throws {
-    let controller = ReaderController()
-    controller.send(.render(markdown: "# Title\n\nRate $r = n / t$", options: ReadingOptions()))
-    #expect(await controller.waitUntilRendered())
-    let url = FileManager.default.temporaryDirectory.appending(path: "export-\(UUID().uuidString).html")
-    try await HTMLExport.write(from: controller, title: "Title", options: ReadingOptions(), to: url)
-    let html = try String(contentsOf: url, encoding: .utf8)
-    #expect(html.contains("class=\"katex\""))
-    #expect(html.contains("data:font/woff2;base64,"))
-    #expect(!html.contains("main.js"))
-}
+extension WebViewTests {
+    @MainActor
+    @Suite struct Export {
+        @Test func writesSelfContainedHTMLFile() async throws {
+            let controller = ReaderController()
+            controller.send(.render(markdown: "# Title\n\nRate $r = n / t$", options: ReadingOptions()))
+            #expect(await controller.waitUntilRendered())
+            let url = FileManager.default.temporaryDirectory.appending(path: "export-\(UUID().uuidString).html")
+            try await HTMLExport.write(from: controller, title: "Title", options: ReadingOptions(), to: url)
+            let html = try String(contentsOf: url, encoding: .utf8)
+            #expect(html.contains("class=\"katex\""))
+            #expect(html.contains("data:font/woff2;base64,"))
+            #expect(!html.contains("main.js"))
+        }
 
-@MainActor
-@Test func writesPDFFile() async throws {
-    // The print system runs a modal loop that needs an application object, which a bare test process lacks.
-    _ = NSApplication.shared
-    let controller = ReaderController()
-    let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
-    window.contentView = controller.webView
-    controller.send(.render(markdown: "# Title\n\nParagraph", options: ReadingOptions()))
-    #expect(await controller.waitUntilRendered())
-    let url = FileManager.default.temporaryDirectory.appending(path: "export-\(UUID().uuidString).pdf")
-    try await PDFExport.write(webView: controller.webView, to: url)
-    let data = try Data(contentsOf: url)
-    #expect(data.prefix(4) == Data("%PDF".utf8))
+        @Test func writesPDFFile() async throws {
+            // The print system runs a modal loop that needs an application object, which a bare test process lacks.
+            _ = NSApplication.shared
+            let controller = ReaderController()
+            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
+            window.contentView = controller.webView
+            controller.send(.render(markdown: "# Title\n\nParagraph", options: ReadingOptions()))
+            #expect(await controller.waitUntilRendered())
+            let url = FileManager.default.temporaryDirectory.appending(path: "export-\(UUID().uuidString).pdf")
+            try await PDFExport.write(webView: controller.webView, to: url)
+            let data = try Data(contentsOf: url)
+            #expect(data.prefix(4) == Data("%PDF".utf8))
+        }
+    }
 }
