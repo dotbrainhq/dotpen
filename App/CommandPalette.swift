@@ -444,7 +444,7 @@ private struct KeyCap: View {
 struct PaletteCommands: Commands {
     @FocusedValue(\.readerCommands) private var reader
     @FocusedValue(\.showOverlay) private var showOverlay
-    @AppStorage("readingOptions") private var options = ReadingOptions()
+    @AppStorage(SharedSettings.readingOptionsKey, store: SharedSettings.defaults) private var options = ReadingOptions()
 
     var body: some Commands {
         CommandGroup(after: .importExport) {

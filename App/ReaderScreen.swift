@@ -21,7 +21,7 @@ struct ReaderScreen: View {
     @Environment(AgentActivity.self) private var activity
     @State private var controller = ReaderController()
     @State private var text: String
-    @AppStorage("readingOptions") private var options = ReadingOptions()
+    @AppStorage(SharedSettings.readingOptionsKey, store: SharedSettings.defaults) private var options = ReadingOptions()
     @State private var showingReadingOptions = false
     @State private var documentKey: Int64?
     /// What changed since the person last read the file, as marked on the page now.

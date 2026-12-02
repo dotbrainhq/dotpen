@@ -55,12 +55,17 @@ targets:
         Release:
           DEVELOPMENT_TEAM: 26S9FDY3J2
           CODE_SIGN_IDENTITY: "Developer ID Application"
+          # The App Group and iCloud need Dotbrain's team, so ad hoc Debug builds leave them out.
+          CODE_SIGN_ENTITLEMENTS: App/dotPen-Signed.entitlements
+          # iCloud outside the App Store needs a Developer ID profile.
+          PROVISIONING_PROFILE_SPECIFIER: "dotPen Developer ID"
           # Notarization needs a secure timestamp and no get-task-allow entitlement.
           OTHER_CODE_SIGN_FLAGS: "--timestamp"
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
         AppStore:
           DEVELOPMENT_TEAM: 26S9FDY3J2
           CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_ENTITLEMENTS: App/dotPen-Signed.entitlements
           PROVISIONING_PROFILE_SPECIFIER: "dotPen App Store"
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
           # Leaves out what Mac App Store apps can't do, like the sudo command line install.
@@ -91,11 +96,13 @@ targets:
         Release:
           DEVELOPMENT_TEAM: 26S9FDY3J2
           CODE_SIGN_IDENTITY: "Developer ID Application"
+          CODE_SIGN_ENTITLEMENTS: QuickLook/QuickLook-Signed.entitlements
           # Notarization needs a secure timestamp and no get-task-allow entitlement.
           OTHER_CODE_SIGN_FLAGS: "--timestamp"
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
         AppStore:
           DEVELOPMENT_TEAM: 26S9FDY3J2
           CODE_SIGN_IDENTITY: "Apple Distribution"
+          CODE_SIGN_ENTITLEMENTS: QuickLook/QuickLook-Signed.entitlements
           PROVISIONING_PROFILE_SPECIFIER: "dotPen Quick Look App Store"
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
