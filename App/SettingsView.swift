@@ -176,7 +176,7 @@ private struct IntegrationsSettings: View {
 
     #if !APPSTORE
     /// Writes cli/dotpen to /usr/local/bin. The person runs it; a sandboxed app can't install a command.
-    static let installCommand = #"printf '%s\n' '#!/bin/sh' '[ "$#" -eq 0 ] && set -- .' 'exec open -b app.dotpen.dotPen "$@"' | sudo tee /usr/local/bin/dotpen > /dev/null && sudo chmod +x /usr/local/bin/dotpen"#
+    static let installCommand = #"printf '%s\n' '#!/bin/sh' '[ "$#" -eq 0 ] && set -- .' 'exec open -b app.dotpen "$@"' | sudo tee /usr/local/bin/dotpen > /dev/null && sudo chmod +x /usr/local/bin/dotpen"#
     #endif
 
     var body: some View {

@@ -33,7 +33,7 @@ targets:
     settings:
       base:
         # Debug is ad hoc signed so the app builds from source without Dotbrain's certificate.
-        PRODUCT_BUNDLE_IDENTIFIER: app.dotpen.dotPen
+        PRODUCT_BUNDLE_IDENTIFIER: app.dotpen
         PRODUCT_NAME: dotPen
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
@@ -73,7 +73,7 @@ targets:
         product: DotPenRender
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.dotpen.dotPen.QuickLook
+        PRODUCT_BUNDLE_IDENTIFIER: app.dotpen.quicklook
         PRODUCT_NAME: dotPenQuickLook
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"

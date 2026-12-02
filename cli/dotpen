@@ -4,4 +4,4 @@
 #   dotpen ~/code/api     watch a folder
 #   dotpen                watch the folder you're in
 [ "$#" -eq 0 ] && set -- .
-exec open -b app.dotpen.dotPen "$@"
+exec open -b app.dotpen "$@"
