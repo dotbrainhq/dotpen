@@ -11,13 +11,14 @@
 	<array/>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
-		<!-- Reading options, window layout and Settings, read only by dotPen itself. -->
+		<!-- Reading options, window layout and Settings, read only by dotPen and its Quick Look extension. -->
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 		<!-- Modification dates of Markdown files and agent session logs in folders the person chose in a file picker. -->

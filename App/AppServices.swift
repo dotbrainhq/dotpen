@@ -1,5 +1,6 @@
 import AppKit
 import DotPenCore
+import DotPenRender
 
 /// The objects every window shares with the menu bar item, Shortcuts actions, Services and the command line.
 @MainActor
@@ -39,6 +40,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // macOS closes an app's windows on quit unless the user turned that off, which would drop every open tab.
         // A registered default only applies while the user hasn't set one for dotPen, and ⌥⌘Q still quits without them.
         UserDefaults.standard.register(defaults: ["NSQuitAlwaysKeepsWindows": true])
+        // Before any window reads its settings.
+        SharedSettings.migrate()
+        MainActor.assumeIsolated { SettingsSync.shared.start() }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {

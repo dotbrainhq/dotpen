@@ -15,7 +15,8 @@ dotPen is a free, open-source, native Mac app. It's in early development, and th
 - **Shows what agents wrote:** a list of your watched folders with unread files marked, and a live indicator while an agent is writing.
 - **Marks changes:** what changed since you last read a file, marked in the page like an editor marks a proof. No git needed.
 - **Sends comments back:** select text, comment, and send your notes to the agent as a prompt.
-- **Fits the Mac:** Quick Look previews in Finder, PDF and HTML export, keyboard shortcuts, and light and dark mode.
+- **Fits the Mac:** Quick Look previews in Finder that use your reading options, PDF and HTML export, keyboard shortcuts, and light and dark mode.
+- **Same settings on every Mac:** reading options and file list and Send defaults sync through your iCloud account.
 
 ## Connect an agent
 
@@ -57,6 +58,8 @@ xcodegen generate
 xcodebuild -project dotPen.xcodeproj -scheme dotPen -configuration Debug -derivedDataPath build build
 open build/Build/Products/Debug/dotPen.app
 ```
+
+Release and AppStore builds share reading options with Quick Look through an App Group and sync settings through iCloud. Both need Dotbrain's team, so Debug builds leave them out: settings stay on that Mac, and Quick Look uses the default reading options. Release needs the "dotPen Developer ID" provisioning profile for iCloud.
 
 The `AppStore` configuration builds the Mac App Store version. It signs with Apple Distribution for the Dotbrain LLC team and needs the "dotPen App Store" and "dotPen Quick Look App Store" provisioning profiles. It leaves the Command line row out of Settings, because Mac App Store apps can't ask for a `sudo` install. Everything else is the same as Release.
 
