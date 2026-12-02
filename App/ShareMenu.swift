@@ -26,6 +26,7 @@ struct ShareMenu: View {
             if let fileURL {
                 Divider()
                 ShareLink(item: fileURL) { Text("Share…") }
+                Button("Reveal in Finder") { FileActions.reveal(fileURL) }
             }
         } label: {
             Label {
