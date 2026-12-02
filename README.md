@@ -58,6 +58,12 @@ xcodebuild -project dotPen.xcodeproj -scheme dotPen -configuration Debug -derive
 open build/Build/Products/Debug/dotPen.app
 ```
 
+The `AppStore` configuration builds the Mac App Store version. It signs with Apple Distribution for the Dotbrain LLC team and needs the "dotPen App Store" and "dotPen Quick Look App Store" provisioning profiles. It leaves the Command line row out of Settings, because Mac App Store apps can't ask for a `sudo` install. Everything else is the same as Release.
+
+```
+xcodebuild -project dotPen.xcodeproj -scheme dotPen -configuration AppStore archive -archivePath build/dotPen.xcarchive
+```
+
 The renderer that draws documents is a small Node project in `renderer/`. Its built output is checked in, so you only need Node when you change it:
 
 ```

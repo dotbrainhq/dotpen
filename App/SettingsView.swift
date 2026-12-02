@@ -174,8 +174,10 @@ private struct IntegrationsSettings: View {
     @Environment(AgentActivity.self) private var activity
     @Environment(SpotlightIndex.self) private var spotlight
 
+    #if !APPSTORE
     /// Writes cli/dotpen to /usr/local/bin. The person runs it; a sandboxed app can't install a command.
     static let installCommand = #"printf '%s\n' '#!/bin/sh' '[ "$#" -eq 0 ] && set -- .' 'exec open -b app.dotpen.dotPen "$@"' | sudo tee /usr/local/bin/dotpen > /dev/null && sudo chmod +x /usr/local/bin/dotpen"#
+    #endif
 
     var body: some View {
         VStack(spacing: 0) {
@@ -191,6 +193,8 @@ private struct IntegrationsSettings: View {
                 .buttonStyle(FormButtonStyle(height: 26, fontSize: 12))
             }
             SettingsDivider()
+            // Mac App Store apps can't ask people to install into /usr/local/bin with sudo (guideline 2.4.5).
+            #if !APPSTORE
             SettingsRow(title: "Command line", detail: "Run the copied command once in Terminal. Then try dotpen plan.md.") {
                 Button("Copy Command") {
                     NSPasteboard.general.clearContents()
@@ -200,6 +204,7 @@ private struct IntegrationsSettings: View {
                 .accessibilityLabel("Copy the command line install command")
             }
             SettingsDivider()
+            #endif
             SettingsRow(title: "Agent bridge", detail: "An MCP server so your agents can read your comments and resolve them.") {
                 Toggle("Agent bridge", isOn: Binding(get: { bridge.isEnabled }, set: { bridge.setEnabled($0) }))
                     .toggleStyle(SwitchToggleStyle())

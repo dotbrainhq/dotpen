@@ -4,6 +4,10 @@ options:
   deploymentTarget:
     macOS: "15.0"
   createIntermediateGroups: true
+configs:
+  Debug: debug
+  Release: release
+  AppStore: release
 packages:
   DotPenCore:
     path: Packages/DotPenCore
@@ -52,6 +56,13 @@ targets:
           # Notarization needs a secure timestamp and no get-task-allow entitlement.
           OTHER_CODE_SIGN_FLAGS: "--timestamp"
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+        AppStore:
+          DEVELOPMENT_TEAM: 26S9FDY3J2
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          PROVISIONING_PROFILE_SPECIFIER: "dotPen App Store"
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+          # Leaves out what Mac App Store apps can't do, like the sudo command line install.
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE
   dotPenQuickLook:
     type: app-extension
     platform: macOS
@@ -80,4 +91,9 @@ targets:
           CODE_SIGN_IDENTITY: "Developer ID Application"
           # Notarization needs a secure timestamp and no get-task-allow entitlement.
           OTHER_CODE_SIGN_FLAGS: "--timestamp"
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+        AppStore:
+          DEVELOPMENT_TEAM: 26S9FDY3J2
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          PROVISIONING_PROFILE_SPECIFIER: "dotPen Quick Look App Store"
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
