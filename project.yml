@@ -15,6 +15,10 @@ packages:
     path: Packages/DotPenRender
   DotPenBridge:
     path: Packages/DotPenBridge
+  # Updates for the direct download. The AppStore build strips it, see the script below.
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.6.0
 targets:
   dotPen:
     type: application
@@ -28,8 +32,18 @@ targets:
         product: DotPenRender
       - package: DotPenBridge
         product: DotPenBridge
+      - package: Sparkle
+        product: Sparkle
       - target: dotPenQuickLook
         embed: true
+    postBuildScripts:
+      # The Mac App Store updates the app itself and turns away apps that carry their own updater.
+      - name: Leave Sparkle out of the App Store build
+        script: |
+          if [ "$CONFIGURATION" = "AppStore" ]; then
+            rm -rf "$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/Sparkle.framework"
+          fi
+        basedOnDependencyAnalysis: false
     settings:
       base:
         # Debug is ad hoc signed so the app builds from source without Dotbrain's certificate.
@@ -51,12 +65,20 @@ targets:
         SWIFT_VERSION: "6.0"
         CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "-"
+        # Empty everywhere but Release, so Debug and App Store builds make no update check.
+        SUFeedURL: ""
+        SUPublicEDKey: ""
       configs:
         Release:
           DEVELOPMENT_TEAM: 26S9FDY3J2
           CODE_SIGN_IDENTITY: "Developer ID Application"
-          # The App Group and iCloud need Dotbrain's team, so ad hoc Debug builds leave them out.
-          CODE_SIGN_ENTITLEMENTS: App/dotPen-Signed.entitlements
+          # The App Group and iCloud need Dotbrain's team, so ad hoc Debug builds leave them out. This file adds
+          # Sparkle's installer service to the sandbox, which only the direct download needs.
+          CODE_SIGN_ENTITLEMENTS: App/dotPen-DeveloperID.entitlements
+          # The shared Dotbrain update key; the private half is Sparkle's key for the account "dotbrain" in the
+          # login Keychain.
+          SUFeedURL: "https://dotpen.app/appcast.xml"
+          SUPublicEDKey: "ZRsINbLhPq6VpCFnSLUlwugFue63S7UT70CDMK+HnUY="
           # iCloud outside the App Store needs a Developer ID profile.
           PROVISIONING_PROFILE_SPECIFIER: "dotPen Developer ID"
           # Notarization needs a secure timestamp and no get-task-allow entitlement.
@@ -70,6 +92,8 @@ targets:
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
           # Leaves out what Mac App Store apps can't do, like the sudo command line install.
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE
+          # The code never touches Sparkle here, so the binary drops its link to the framework the script removes.
+          OTHER_LDFLAGS: "$(inherited) -Wl,-dead_strip_dylibs"
   dotPenQuickLook:
     type: app-extension
     platform: macOS

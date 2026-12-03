@@ -48,6 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.servicesProvider = ServicesProvider()
         NSUpdateDynamicServices()
+        MainActor.assumeIsolated { AppUpdates.shared.start() }
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
