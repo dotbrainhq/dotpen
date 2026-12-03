@@ -61,6 +61,8 @@ open build/Build/Products/Debug/dotPen.app
 
 Release and AppStore builds share reading options with Quick Look through an App Group and sync settings through iCloud. Both need Dotbrain's team, so Debug builds leave them out: settings stay on that Mac, and Quick Look uses the default reading options. Release needs the "dotPen Developer ID" provisioning profile for iCloud.
 
+The Release build checks for updates with Sparkle. It reads the feed at `https://dotpen.app/appcast.xml` and installs an update only when its signature matches Dotbrain's update key. The `AppStore` build leaves Sparkle out, because the Mac App Store updates its own copy. `scripts/release.sh` builds the direct download: it runs the tests, archives Release, notarizes the app and a DMG with the install window, and signs the feed.
+
 The `AppStore` configuration builds the Mac App Store version. It signs with Apple Distribution for the Dotbrain LLC team and needs the "dotPen App Store" and "dotPen Quick Look App Store" provisioning profiles. It leaves the Command line row out of Settings, because Mac App Store apps can't ask for a `sudo` install. Everything else is the same as Release.
 
 ```

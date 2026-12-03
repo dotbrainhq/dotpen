@@ -13,6 +13,7 @@ Every release of dotPen is listed here. Versions follow semantic versioning.
 - Quick Look preview for Markdown files in Finder, drawn by the same renderer as the app.
 - Quick Look previews use your reading options.
 - Reading options, file list and Send settings sync across your Macs through your iCloud account.
+- Check for Updates… in the dotPen menu, and automatic update checks, in the copy downloaded from dotpen.app. The Mac App Store updates its own copy.
 - Opening several files puts them in tabs in one window, whatever the system tab setting is.
 - Files open when you quit come back in their tabs the next time dotPen opens, whatever the system setting for closing windows on quit is.
 - Files window that watches the folders where agents write and lists every Markdown file in them, grouped by folder, with kind icons, the git branch, and unread and changed marks. A pencil moves while an agent is writing a file.

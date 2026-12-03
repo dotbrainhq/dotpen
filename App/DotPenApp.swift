@@ -38,6 +38,7 @@ struct DotPenApp: App {
         .handlesExternalEvents(matching: [CSSearchableItemActionType])
         .commands {
             AboutCommands()
+            UpdateCommands()
             FilesCommands()
             SettingsCommands()
             PaletteCommands()
