@@ -7,7 +7,7 @@
 
 dotPen is Preview for Markdown, with a review desk for what AI agents write. Open any `.md` file and read it rendered, the way it was meant to look. Point it at the folders where Claude Code, Codex, or Cursor work, and it shows what's new, marks what changed since you last read a file, and sends your comments back to the agent.
 
-dotPen is a free, open-source, native Mac app. It's in early development, and there's no release yet.
+dotPen is a free, open-source, native Mac app. Download it from [dotpen.app](https://dotpen.app). It needs macOS 15 or later.
 
 ## What it does
 
