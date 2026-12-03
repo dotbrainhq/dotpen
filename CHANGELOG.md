@@ -2,7 +2,7 @@
 
 Every release of dotPen is listed here. Versions follow semantic versioning.
 
-## Unreleased
+## 0.1.0 (December 3, 2026)
 
 ### Added
 
