@@ -39,7 +39,8 @@ public enum MarkdownBlocks {
             markups.append(markup)
         }
         // Qualified: DotPenCore has its own Document, the database row.
-        for child in Markdown.Document(parsing: body).children {
+        // Keep punctuation literal, as in the reader (markdown-it with typographer off).
+        for child in Markdown.Document(parsing: body, options: [.disableSmartOpts]).children {
             if let list = child as? ListItemContainer {
                 list.listItems.forEach(add)
             } else {
