@@ -34,6 +34,46 @@ Move the API from a fixed per-IP limit to a token bucket per API key.
     #expect(CommentAnchor.locate(quote: "internal keys for one day", near: 9, in: doubled) == LineRange(start: 9, end: 9))
 }
 
+@Test(arguments: [
+    "The lamp won't turn on.",
+    #"She said "wait" -- then left..."#,
+    "One --- two",
+    "It’s “already smart”…",
+])
+func commentMatchesTheReadersLiteralPunctuation(passage: String) {
+    let text = "# Notes\n\nBefore **\(passage)** After"
+    #expect(CommentAnchor.locate(quote: passage, near: 3, in: text) == LineRange(start: 3, end: 3))
+}
+
+@Test func aStraightQuoteDoesNotStealAnExistingCurlyQuote() {
+    let straight = "It won't move."
+    let curly = "It won’t move."
+    let text = "\(straight)\n\n\(curly)"
+    #expect(CommentAnchor.locate(quote: curly, near: 1, in: text) == LineRange(start: 3, end: 3))
+    #expect(CommentAnchor.locate(quote: straight, near: 3, in: text) == LineRange(start: 1, end: 1))
+    #expect(CommentAnchor.locate(quote: straight, near: 1, in: curly) == nil)
+}
+
+@MainActor @Test func commentsOnTheSameContractionStayTogetherAfterMoving() async throws {
+    let folder = try TempFolder()
+    let quote = "The lamp won't turn on."
+    let text = "# Notes\n\n\(quote)"
+    try folder.write("notes.md", text)
+    let library = Library(database: try .inMemory())
+    try await library.addFolder(folder.url)
+    let document = try #require(library.folders.first?.documents.first)
+    let ids = try (1...3).map { index in
+        let saved = try #require(library.addComment(to: document, quote: quote, line: 3, body: "Note \(index)", text: text))
+        return saved.key
+    }
+    let placed = library.comments(for: document, text: "Intro\n\n" + text)
+    #expect(Set(placed.map(\.id)) == Set(ids))
+    #expect(placed.allSatisfy { $0.range == LineRange(start: 5, end: 5) })
+    let edited = library.comments(for: document, text: text.replacingOccurrences(of: "lamp", with: "desk"))
+    #expect(edited.count == 3)
+    #expect(edited.allSatisfy { $0.range == nil })
+}
+
 @Test func thePromptMatchesThePrototype() {
     let prompt = PromptBuilder.prompt(path: "docs/plans/rate-limiter.md", noun: "plan", items: [
         .init(lineStart: 14, lineEnd: 14, quote: "Roll out to internal keys for one day", body: "One day on internal keys is enough. Then 5%, and watch p99 latency."),
